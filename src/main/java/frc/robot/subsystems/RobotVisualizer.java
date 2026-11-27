@@ -20,11 +20,11 @@ public class RobotVisualizer {
   // TODO Auto-generated constructor stub
 
   public void update() {
-    double intakeAngleDeg = intake.getAngleDegrees();
+    double ClawAngleDeg = intake.getAngleDegrees();
 
     double climberPos = climb.getPosition();
 
-    Logger.recordOutput("Visualizer/IntakeAngle", intakeAngleDeg);
+    Logger.recordOutput("Visualizer/IntakeAngle", ClawAngleDeg);
     Logger.recordOutput("Visualizer/ClimberPos", climberPos);
 
     // Normalize climber travel from 0.0 to 1.0
@@ -34,8 +34,8 @@ public class RobotVisualizer {
         "ComponentPoses",
         new Pose3d[] {
 
-          // Component 0 = Intake
-          new Pose3d(0.3, 0.15, 0.225, new Rotation3d(0, Math.toRadians(intakeAngleDeg), 0)),
+          // Component 0 = claw
+          new Pose3d(0.3, 0.15, 0.225, new Rotation3d(0, Math.toRadians(ClawAngleDeg), 0)),
 
           // Component 1 = Climber
           new Pose3d(0.0, 0.0, -0.15 * climberPercent, new Rotation3d())
