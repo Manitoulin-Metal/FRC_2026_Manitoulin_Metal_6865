@@ -1,6 +1,6 @@
 package frc.robot;
 import frc.robot.subsystems.ClawSubsystem;
-import frc.robot.subsystem.ClawfingerSubsystem
+import frc.robot.subsystems.ClawfingerSubsystem;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.*;
@@ -38,13 +38,13 @@ public class RobotContainer {
   // ============================================================
   private final LEDSubsystem led = new LEDSubsystem();
   private final ClawSubsystem claw = new ClawSubsystem();
-  private final ClawfingerSubsystem clawfinger = new ClawfingerSubsystem(led);
+  private final ClawfingerSubsystem clawfinger = new ClawfingerSubsystem();
   private final ShooterSubsystem shooter = new ShooterSubsystem();
   private final KickerSubsystem kicker = new KickerSubsystem(shooter);
   private final WhipSubsystem whip = new WhipSubsystem(shooter);
   private final ClimbSubsystem climb = new ClimbSubsystem(led);
 
-  private final RobotVisualizer visualizer = new RobotVisualizer(intakeDeploy, climb);
+ // private final RobotVisualizer visualizer = new RobotVisualizer(claw, climb);
 
   private final Vision vision;
 
@@ -136,11 +136,11 @@ public class RobotContainer {
     NamedCommands.registerCommand("StopDrive", Commands.runOnce(drive::stop, drive));
 
     NamedCommands.registerCommand(
-        "IntakeDeploy", Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
+        "claw", Commands.runOnce(claw::deploy,  claw));
 
-    NamedCommands.registerCommand("IntakeStow", Commands.runOnce(intakeDeploy::stow, intakeDeploy));
+    NamedCommands.registerCommand("IntakeStow", Commands.runOnce(claw::stow, claw));
     NamedCommands.registerCommand(
-        "collectFuel", intakeRoller.collectFuelCommand().withTimeout(5.0));
+        "collectFuel", clawfinger.pickup().withTimeout(5.0));
     // NamedCommands.registerCommand("ClimbAutoUp",
     // ClimbCommands.climbUp(climb).withTimeout(2.0));
 
@@ -163,10 +163,10 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("ClimbAutoDown", ClimbCommands.climbDown(climb).withTimeout(4.0));
     NamedCommands.registerCommand(
-        "wave", Commands.runOnce(intakeDeploy::shake, intakeDeploy).withTimeout(1.0));
+        "wave", Commands.runOnce(claw::shake, claw).withTimeout(1.0));
     NamedCommands.registerCommand(
         "Shoot",
-        ShooterCommands.shootWithWhipAndShake(shooter, whip, kicker, intakeDeploy, led, 60.0)
+        ShooterCommands.shootWithWhipAndShake(shooter, whip, kicker, claw, led, 60.0)
             .withTimeout(6.0));
   }
 
@@ -228,23 +228,23 @@ public class RobotContainer {
 
   public Command enableHomingCommand() {
     return Commands.sequence(
-        Commands.runOnce(() -> intakeDeploy.startHoming()), climb.homeCommand());
+        Commands.runOnce(() -> claw.startHoming()), climb.homeCommand());
   }
 
   public Command getAutonomousCommand() {
     return autoChooser.get();
   }
 
-  public RobotVisualizer getVisualizer() {
-    return visualizer;
-  }
+  //public RobotVisualizer getVisualizer() {
+    //return visualizer;
+  //}
 
   // ============================================================
   // PERIODIC
   // ============================================================
   public void periodic() {
 
-    visualizer.update();
+   // visualizer.update();
     double matchTime = DriverStation.getMatchTime();
     boolean active = DriverStation.isTeleopEnabled() || DriverStation.isAutonomousEnabled();
 

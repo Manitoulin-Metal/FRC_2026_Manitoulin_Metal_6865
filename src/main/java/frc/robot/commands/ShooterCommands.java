@@ -3,6 +3,7 @@ package frc.robot.commands;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
+import frc.robot.subsystems.ClawSubsystem;
 import frc.robot.subsystems.IntakeDeploySubsystem;
 import frc.robot.subsystems.KickerSubsystem;
 import frc.robot.subsystems.LEDSubsystem;
@@ -62,18 +63,18 @@ public final class ShooterCommands {
       ShooterSubsystem shooter,
       WhipSubsystem whip,
       KickerSubsystem kicker,
-      IntakeDeploySubsystem intakeDeploy,
+      ClawSubsystem claw,
       LEDSubsystem led,
       double shooterRps) {
 
     return Commands.runOnce(
             () -> {
-              intakeDeploy.shake();
+              claw.shake();
 
               // shooter spin-up state
               led.requestState(LEDSubsystem.LEDState.SHOOTER_READY);
             },
-            intakeDeploy)
+            claw)
         .andThen(
             Commands.parallel(
 
@@ -107,7 +108,7 @@ public final class ShooterCommands {
             interrupted -> {
               shooter.stopShooter();
               kicker.stop();
-              intakeDeploy.deploy();
+              claw.deploy();
               whip.stop();
 
               // clear shooting states
@@ -158,4 +159,10 @@ public final class ShooterCommands {
               intake.deploy();
             });
   }
+
+public static Command shootWithWhipAndShake(ShooterSubsystem shooter, WhipSubsystem whip, KickerSubsystem kicker,
+        ClawSubsystem claw, LEDSubsystem led, double shooterRps) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'shootWithWhipAndShake'");
+}
 }
