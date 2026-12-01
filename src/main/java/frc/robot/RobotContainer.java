@@ -1,6 +1,6 @@
 package frc.robot;
 import frc.robot.subsystems.ClawSubsystem;
-import Clawfing
+import frc.robot.subsystem.ClawfingerSubsystem
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.*;
