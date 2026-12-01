@@ -7,24 +7,24 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
-public class WhipSubsystem extends SubsystemBase {
+public class ClawfingerSubsystem extends SubsystemBase {
 
   // Motor
-  private final SparkMax whip = new SparkMax(57, MotorType.kBrushless);
+  private final SparkMax ClawFinger = new SparkMax(59, MotorType.kBrushless);
 
-  @SuppressWarnings("deprecation")
-  public WhipSubsystem(ShooterSubsystem shooterSubsystem) {
-    whip.setInverted(true);
-  }
+ // @SuppressWarnings("deprecation")
+  //public ClawfingerSubsystem(ShooterSubsystem shooterSubsystem) {
+    //ClawFinger.setInverted(true);
+ // }
 
   /** Direct control (used by shooter command) */
   public void set(double speed) {
-    whip.set(speed);
+    ClawFinger.set(speed);
   }
 
   /** Stop whip */
   public void stop() {
-    whip.set(0.0);
+    ClawFinger.set(0.0);
   }
 
   /**
@@ -32,7 +32,7 @@ public class WhipSubsystem extends SubsystemBase {
    * command)
    */
   public Command runWhipCommand() {
-    return Commands.run(() -> whip.set(Constants.WHIP_SLOW_SPEED), this);
+    return Commands.run(() -> ClawFinger.set(Constants.WHIP_SLOW_SPEED), this);
   }
 
   /** Command: stop whip */
