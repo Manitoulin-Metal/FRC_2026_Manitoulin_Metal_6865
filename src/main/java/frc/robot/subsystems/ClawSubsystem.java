@@ -1,8 +1,8 @@
 package frc.robot.subsystems;
 
-import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkFlex;
-//import com.revrobotics.spark.SparkMax;
+// import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -13,10 +13,10 @@ public class ClawSubsystem extends SubsystemBase {
   // Motor
   private final SparkFlex Claw = new SparkFlex(58, MotorType.kBrushless);
 
- // @SuppressWarnings("deprecation")
- // public WhipSubsystem(ShooterSubsystem shooterSubsystem) {
-   // whip.setInverted(true);
- // }
+  // @SuppressWarnings("deprecation")
+  // public WhipSubsystem(ShooterSubsystem shooterSubsystem) {
+  // whip.setInverted(true);
+  // }
 
   /** Direct control (used by shooter command) */
   public void set(double speed) {

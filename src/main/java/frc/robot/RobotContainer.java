@@ -1,5 +1,6 @@
 package frc.robot;
-
+import frc.robot.subsystems.ClawSubsystem;
+import Clawfing
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.*;
@@ -36,8 +37,8 @@ public class RobotContainer {
   // SUBSYSTEMS
   // ============================================================
   private final LEDSubsystem led = new LEDSubsystem();
-  private final IntakeDeploySubsystem intakeDeploy = new IntakeDeploySubsystem();
-  private final IntakeRollerSubsystem intakeRoller = new IntakeRollerSubsystem(led);
+  private final ClawSubsystem claw = new ClawSubsystem();
+  private final ClawfingerSubsystem clawfinger = new ClawfingerSubsystem(led);
   private final ShooterSubsystem shooter = new ShooterSubsystem();
   private final KickerSubsystem kicker = new KickerSubsystem(shooter);
   private final WhipSubsystem whip = new WhipSubsystem(shooter);
@@ -200,21 +201,21 @@ public class RobotContainer {
                 drive));
 
     // ---------------- OPERATOR ----------------
-    operator.a().onTrue(Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
-    operator.b().onTrue(Commands.runOnce(intakeDeploy::stow, intakeDeploy));
+    operator.a().onTrue(Commands.runOnce(ClawSubsystem::deploy, claw));
+    operator.b().onTrue(Commands.runOnce(ClawSubsystem::stow, claw));
 
     operator.pov(0).onTrue(Commands.runOnce(climb::moveDown, climb));
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));
     operator.pov(180).onFalse(Commands.runOnce(climb::stop, climb));
 
-    operator.leftTrigger(0.1).toggleOnTrue(intakeRoller.intakeToggleCommand());
+    operator.leftTrigger(0.1).toggleOnTrue(ClawFinger.ClawFingerToggleCommand());
 
     operator
         .rightTrigger(0.5)
         .toggleOnTrue(
             ShooterCommands.shootWithWhipAndShake(
-                shooter, whip, kicker, intakeDeploy, led, Constants.DEMO_RPS));
+                shooter, whip, kicker, claw, led, Constants.DEMO_RPS));
   }
 
   // ============================================================
