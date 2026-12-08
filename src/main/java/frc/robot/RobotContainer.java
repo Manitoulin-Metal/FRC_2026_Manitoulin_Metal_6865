@@ -1,6 +1,4 @@
 package frc.robot;
-import frc.robot.subsystems.ClawSubsystem;
-import frc.robot.subsystems.ClawfingerSubsystem;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.*;
@@ -135,12 +133,12 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("StopDrive", Commands.runOnce(drive::stop, drive));
 
-    NamedCommands.registerCommand(
-        "claw", Commands.runOnce(claw::deploy,  claw));
+   // NamedCommands.registerCommand(
+     //   "claw", Commands.runOnce(claw::deploy,  claw));
 
-    NamedCommands.registerCommand("IntakeStow", Commands.runOnce(claw::stow, claw));
-    NamedCommands.registerCommand(
-        "collectFuel", clawfinger.pickup().withTimeout(5.0));
+    //NamedCommands.registerCommand("IntakeStow", Commands.runOnce(claw::stow, claw));
+    //NamedCommands.registerCommand(
+      //  "collectFuel", clawfinger.pickup().withTimeout(5.0));
     // NamedCommands.registerCommand("ClimbAutoUp",
     // ClimbCommands.climbUp(climb).withTimeout(2.0));
 
@@ -162,8 +160,8 @@ public class RobotContainer {
         "DockToClimb", DriveCommands.dockToClimb(drive, vision).withTimeout(1.0));
 
     NamedCommands.registerCommand("ClimbAutoDown", ClimbCommands.climbDown(climb).withTimeout(4.0));
-    NamedCommands.registerCommand(
-        "wave", Commands.runOnce(claw::shake, claw).withTimeout(1.0));
+    //NamedCommands.registerCommand(
+      //  "wave", Commands.runOnce(claw::shake, claw).withTimeout(1.0));
     NamedCommands.registerCommand(
         "Shoot",
         ShooterCommands.shootWithWhipAndShake(shooter, whip, kicker, claw, led, 60.0)
@@ -199,6 +197,13 @@ public class RobotContainer {
             Commands.runOnce(
                 () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                 drive));
+                
+                driver.rightBumper().onTrue(Commands.runOnce(())== 
+                                  led.request
+
+                                  // Inside configureBindings() in RobotContainer.java
+driverController.rightBumper().onTrue(ledSubsystem.setColorCommand(Color.Christmas));
+
 
     // ---------------- OPERATOR ----------------
     operator.a().onTrue(Commands.runOnce(ClawSubsystem::deploy, claw));
@@ -208,6 +213,10 @@ public class RobotContainer {
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));
     operator.pov(180).onFalse(Commands.runOnce(climb::stop, climb));
+
+operator.rightBumper().onTrue(Commands.runOnce(ClawfingerSubsystem)::open, clawfinger);
+operator.leftBumper().onTrue(Commands.runOnce(ClawfingerSubsystem)::close, clawfinger);
+
 
     operator.leftTrigger(0.1).toggleOnTrue(ClawFinger.ClawFingerToggleCommand());
 

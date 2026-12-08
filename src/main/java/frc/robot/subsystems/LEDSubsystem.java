@@ -156,6 +156,15 @@ public class LEDSubsystem extends SubsystemBase {
     push();
   }
 
+     private void Christmas(double speed) {
+    for (int i = 0; i < buffer.getLength(); i++) {
+      int hue = (int) ((i * 180.0 / buffer.getLength()) + (tick * speed)) % 180;
+      buffer.setHSV(i, hue, 255, 128);
+    }
+    push();
+  }
+
+
   private void endgamePulse() {
     double t = DriverStation.getMatchTime();
     double speed = (t <= 10) ? 0.45 : 0.20;
