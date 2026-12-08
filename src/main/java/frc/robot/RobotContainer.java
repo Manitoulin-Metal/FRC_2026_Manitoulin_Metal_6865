@@ -226,10 +226,10 @@ public class RobotContainer {
   // CommandScheduler.getInstance().schedule(climb.homeCommand());
   // }
 
-  public Command enableHomingCommand() {
-    return Commands.sequence(
-        Commands.runOnce(() -> claw.startHoming()), climb.homeCommand());
-  }
+ // public Command enableHomingCommand() {
+    //return Commands.sequence(
+   //     Commands.runOnce(() -> claw.startHoming()), climb.homeCommand());
+ // }
 
   public Command getAutonomousCommand() {
     return autoChooser.get();
