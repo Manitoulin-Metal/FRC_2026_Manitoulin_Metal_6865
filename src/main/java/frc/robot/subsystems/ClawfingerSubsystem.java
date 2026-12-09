@@ -13,9 +13,9 @@ public class ClawfingerSubsystem extends SubsystemBase {
   private final SparkMax ClawFinger = new SparkMax(59, MotorType.kBrushless);
 
  // @SuppressWarnings("deprecation")
-  //public ClawfingerSubsystem(ShooterSubsystem shooterSubsystem) {
-    //ClawFinger.setInverted(true);
- // }
+ // public WhipSubsystem(ShooterSubsystem shooterSubsystem) {
+  //  whip.setInverted(true);
+  //}
 
   /** Direct control (used by shooter command) */
   public void set(double speed) {
