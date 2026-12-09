@@ -177,6 +177,10 @@ public final class Constants {
     // Safety
     public static final double POSITION_TOLERANCE = 2.0;
     public static final double MAX_OUTPUT_VOLTS = 12.0;
+    public static void deploy() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deploy'");
+    }
   }
 
   // =========================================================
@@ -204,6 +208,11 @@ public final class Constants {
     public static final double UNJAM_FORWARD_TIME = 0.08;
 
     public static final double COUNT_DELAY = 0.25;
+
+    public static void shake() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'shake'");
+    }
   }
 
   // =========================================================

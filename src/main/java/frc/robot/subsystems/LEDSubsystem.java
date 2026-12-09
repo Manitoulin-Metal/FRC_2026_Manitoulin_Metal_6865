@@ -63,6 +63,15 @@ public class LEDSubsystem extends SubsystemBase {
     return currentState;
   }
 
+  private boolean christmasMode = false;
+
+  public void toggleChristmasMode() {
+    christmasMode = !christmasMode;
+  }
+
+  public boolean isChristmasMode() { 
+    return christmasMode;}
+
   // =========================================================
   // PERIODIC
   // =========================================================
@@ -70,10 +79,10 @@ public class LEDSubsystem extends SubsystemBase {
   public void periodic() {
     tick++;
 
-    // base safety behavior
-    if (DriverStation.isDisabled()) {
-      currentState = LEDState.DISABLED;
-    }
+    //Christmas Mode
+    if (christmasMode) {christmasShow();
+    return;
+  }
 
     // endgame override (centralized here ONLY)
     if (DriverStation.isTeleopEnabled()) {
@@ -156,10 +165,16 @@ public class LEDSubsystem extends SubsystemBase {
     push();
   }
 
-     private void Christmas(double speed) {
+      private void christmasShow() {
     for (int i = 0; i < buffer.getLength(); i++) {
-      int hue = (int) ((i * 180.0 / buffer.getLength()) + (tick * speed)) % 180;
-      buffer.setHSV(i, hue, 255, 128);
+      double wave = 0.5 + 0.5 * Math.sin((i * 0.8) - (tick * 0.7));
+
+      Color c;
+      if (wave > 0.7) c = Color.kWhite;
+      else if (wave > 0.4) c = new Color(255.0, 0.0, 0.0);
+      else c = new Color(0.25, 0.08, 0.0);
+
+      buffer.setLED(i, c);
     }
     push();
   }

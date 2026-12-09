@@ -198,11 +198,11 @@ public class RobotContainer {
                 () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                 drive));
                 
-                driver.rightBumper().onTrue(Commands.runOnce(())== 
-                                  led.request
+                driver.rightBumper().onTrue(Commands.runOnce(led::toggleChristmasMode,
+                led).ignoringDisable(true)
+                );                
 
-                                  // Inside configureBindings() in RobotContainer.java
-driverController.rightBumper().onTrue(ledSubsystem.setColorCommand(Color.Christmas));
+
 
 
     // ---------------- OPERATOR ----------------
