@@ -42,7 +42,9 @@ public class RobotContainer {
   private final KickerSubsystem kicker = new KickerSubsystem(shooter);
   private final WhipSubsystem whip = new WhipSubsystem(shooter);
   private final ClimbSubsystem climb = new ClimbSubsystem(led);
-
+  private final ArmSubsystem arm = new ArmSubsystem();
+  private final ClawSubsystem claw = new ClawSubsystem();
+  
   private final RobotVisualizer visualizer = new RobotVisualizer(intakeDeploy, climb);
 
   private final Vision vision;
