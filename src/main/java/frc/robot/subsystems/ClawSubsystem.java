@@ -1,8 +1,6 @@
 package frc.robot.subsystems;
 
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
@@ -24,9 +22,6 @@ SparkFlex motor3 = new SparkFlex(58, MotorType.kBrushless);
     SparkMaxConfig config3 = new SparkMaxConfig();
     config3
     .inverted(true).idleMode(IdleMode.kBrake);
-
-    // Apply configs - reset old parameters, and persist through power-cycles. 
-    motor3.configure(config3, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
   }
 
