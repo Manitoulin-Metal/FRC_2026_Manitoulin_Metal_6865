@@ -44,7 +44,7 @@ public class RobotContainer {
   private final ClimbSubsystem climb = new ClimbSubsystem(led);
   private final ArmSubsystem arm = new ArmSubsystem();
   private final ClawSubsystem claw = new ClawSubsystem();
-  
+
   private final RobotVisualizer visualizer = new RobotVisualizer(intakeDeploy, climb);
 
   private final Vision vision;
@@ -204,7 +204,8 @@ public class RobotContainer {
     // ---------------- OPERATOR ----------------
     operator.a().onTrue(Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
     operator.b().onTrue(Commands.runOnce(intakeDeploy::stow, intakeDeploy));
-
+    operator.leftBumper().onTrue(Commands.runOnce(claw::runClaw, claw));
+    operator.y().onTrue(Commands.runOnce(arm::armPickup, arm));
     operator.pov(0).onTrue(Commands.runOnce(climb::moveDown, climb));
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));
