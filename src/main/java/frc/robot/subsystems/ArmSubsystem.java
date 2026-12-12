@@ -56,7 +56,7 @@ public class ArmSubsystem extends SubsystemBase {
   }
 
   public void armPickup() {
-    toPos(0);
+    toPos(1);
   }
   /**
    * An example method querying a boolean state of the subsystem (for example, a digital sensor).
