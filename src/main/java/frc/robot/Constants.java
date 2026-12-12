@@ -148,7 +148,7 @@ public final class Constants {
   public static final class IntakeDeploy {
 
     // Hardware
-    public static final int MOTOR_ID = 59;
+    public static final int MOTOR_ID = 67;
     public static final int HALL_SENSOR_PORT = 9;
 
     public static final double GEAR_RATIO = 270.0;

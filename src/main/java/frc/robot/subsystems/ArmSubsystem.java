@@ -14,7 +14,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ArmSubsystem extends SubsystemBase {
   // Initialize the motor (Flex/MAX are setup the same way)
-  SparkMax motor2 = new SparkMax(200, MotorType.kBrushless);
+  SparkMax motor2 = new SparkMax(59, MotorType.kBrushless);
 
   // Initialize the closed loop controller
   SparkClosedLoopController controller2 = motor2.getClosedLoopController();
