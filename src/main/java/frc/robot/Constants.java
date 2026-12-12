@@ -185,7 +185,7 @@ public final class Constants {
 
   public static final class Intake {
 
-    public static final int MOTOR_ID = 58;
+    public static final int MOTOR_ID = 68;
 
     public static final double KP = 0.00025;
     public static final double KFF = 0.00017;
