@@ -206,6 +206,7 @@ public class RobotContainer {
     operator.b().onTrue(Commands.runOnce(intakeDeploy::stow, intakeDeploy));
     operator.leftBumper().whileTrue(Commands.runOnce(() -> claw.runClaw(0.25), claw));
     operator.leftTrigger().whileTrue(Commands.runOnce(() -> claw.runClaw(-0.25), claw));
+    operator.leftTrigger().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
     operator.leftBumper().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
     operator.y().whileTrue(Commands.runOnce(arm::armPickup, arm));
     operator.x().onTrue(Commands.runOnce(() -> arm.toPos(0.0), arm));
