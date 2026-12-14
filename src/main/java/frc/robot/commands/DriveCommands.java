@@ -218,4 +218,54 @@ public final class DriveCommands {
             drive)
         .andThen(drive::stop);
   }
+
+  public static Command turnRelative(Drive drive, double angleDegrees) {
+
+    final double[] targetHeading = new double[1];
+
+    return Commands.sequence(
+
+        // Capture the heading when the command starts
+        Commands.runOnce(
+            () -> {
+              double startHeading = drive.getRotation().getRadians();
+
+              targetHeading[0] = MathUtil.angleModulus(startHeading + Math.toRadians(angleDegrees));
+
+              Logger.recordOutput("TurnTest/StartHeadingDeg", Math.toDegrees(startHeading));
+
+              Logger.recordOutput("TurnTest/TargetHeadingDeg", Math.toDegrees(targetHeading[0]));
+
+              Logger.recordOutput("TurnTest/RequestedAngleDeg", angleDegrees);
+            }),
+
+        // Turn until within 1 degree
+        Commands.run(
+                () -> {
+                  double currentHeading = drive.getRotation().getRadians();
+
+                  double error = MathUtil.angleModulus(targetHeading[0] - currentHeading);
+
+                  double kPRotation = 4.0;
+                  double maxOmega = 4.0;
+
+                  double omega = MathUtil.clamp(error * kPRotation, -maxOmega, maxOmega);
+
+                  drive.runVelocity(new ChassisSpeeds(0.0, 0.0, omega));
+
+                  Logger.recordOutput("TurnTest/CurrentHeadingDeg", Math.toDegrees(currentHeading));
+
+                  Logger.recordOutput("TurnTest/ErrorDeg", Math.toDegrees(error));
+
+                  Logger.recordOutput("TurnTest/OmegaCommandDegPerSec", Math.toDegrees(omega));
+                },
+                drive)
+            .until(
+                () ->
+                    Math.abs(
+                            MathUtil.angleModulus(
+                                targetHeading[0] - drive.getRotation().getRadians()))
+                        < Math.toRadians(1.0))
+            .finallyDo(interrupted -> drive.stop()));
+  }
 }

@@ -16,7 +16,7 @@ import frc.robot.subsystems.vision.*;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.*;
 
-//@SuppressWarnings("unused")
+// @SuppressWarnings("unused")
 public class RobotContainer {
 
   // ============================================================
@@ -42,6 +42,8 @@ public class RobotContainer {
   private final KickerSubsystem kicker = new KickerSubsystem(shooter);
   private final WhipSubsystem whip = new WhipSubsystem(shooter);
   private final ClimbSubsystem climb = new ClimbSubsystem(led);
+  private final ArmSubsystem arm = new ArmSubsystem();
+  private final ClawSubsystem claw = new ClawSubsystem();
 
   private final RobotVisualizer visualizer = new RobotVisualizer(intakeDeploy, climb);
 
@@ -81,7 +83,7 @@ public class RobotContainer {
 
     // ---------------- DEFAULT DRIVE ----------------
 
-    //explore a slow down on drive speed here.
+    // explore a slow down on drive speed here.
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
@@ -134,21 +136,22 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("StopDrive", Commands.runOnce(drive::stop, drive));
 
+    // turns
+    NamedCommands.registerCommand("turnLeft90", DriveCommands.turnRelative(drive, 90.0));
+
+    NamedCommands.registerCommand("turnRight90", DriveCommands.turnRelative(drive, -90.0));
+
+    NamedCommands.registerCommand("turnLeft45", DriveCommands.turnRelative(drive, 45.0));
+
+    NamedCommands.registerCommand("turnRight45", DriveCommands.turnRelative(drive, -45.0));
+
     NamedCommands.registerCommand(
         "IntakeDeploy", Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
 
+    // mechanisms
     NamedCommands.registerCommand("IntakeStow", Commands.runOnce(intakeDeploy::stow, intakeDeploy));
     NamedCommands.registerCommand(
         "collectFuel", intakeRoller.collectFuelCommand().withTimeout(5.0));
-    // NamedCommands.registerCommand("ClimbAutoUp",
-    // ClimbCommands.climbUp(climb).withTimeout(2.0));
-
-    // wraps command with a check to see if
-    // climber is homed before raising hook
-    // NamedCommands.registerCommand(
-    // "ClimbAutoUp",
-    //
-    // ClimbCommands.waitForHome(climb).andThen(ClimbCommands.hookUp(climb).withTimeout(3.0)));
 
     NamedCommands.registerCommand(
         "ClimbAutoUp",
@@ -165,7 +168,7 @@ public class RobotContainer {
         "wave", Commands.runOnce(intakeDeploy::shake, intakeDeploy).withTimeout(1.0));
     NamedCommands.registerCommand(
         "Shoot",
-        ShooterCommands.shootWithWhipAndShake(shooter, whip, kicker, intakeDeploy, led, 60.0)
+        ShooterCommands.shootWithWhipAndShake(shooter, whip, kicker, intakeDeploy, led, 20.0)
             .withTimeout(6.0));
   }
 
@@ -199,16 +202,42 @@ public class RobotContainer {
                 () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                 drive));
 
+    driver
+        .rightBumper()
+        .onTrue(
+            Commands.runOnce(
+                    () -> {
+                      if (led.getState() == LEDSubsystem.LEDState.XMAS) {
+                        led.clearToDefault();
+                      } else {
+                        led.requestState(LEDSubsystem.LEDState.XMAS);
+                      }
+                    },
+                    led)
+                .ignoringDisable(true));
+
     // ---------------- OPERATOR ----------------
     operator.a().onTrue(Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
     operator.b().onTrue(Commands.runOnce(intakeDeploy::stow, intakeDeploy));
+
+    // CLAW MANUAL CONTROL
+    operator.leftBumper().whileTrue(Commands.runOnce(() -> claw.runClaw(0.25), claw));
+    operator.leftTrigger().whileTrue(Commands.runOnce(() -> claw.runClaw(-0.25), claw));
+    operator.leftTrigger().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
+    operator.leftBumper().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
+    // operator.y().whileTrue(Commands.runOnce(arm::armPickup, arm));
+    // operator.x().onTrue(Commands.runOnce(() -> arm.toPos(0.0), arm));
 
     operator.pov(0).onTrue(Commands.runOnce(climb::moveDown, climb));
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));
     operator.pov(180).onFalse(Commands.runOnce(climb::stop, climb));
+    // ARM MANUAL CONTROL
+    operator.y().whileTrue(Commands.startEnd(() -> arm.runArm(0.10), arm::stopArm, arm));
 
-    operator.leftTrigger(0.1).toggleOnTrue(intakeRoller.intakeToggleCommand());
+    operator.x().whileTrue(Commands.startEnd(() -> arm.runArm(-0.10), arm::stopArm, arm));
+
+    // operator.leftTrigger(0.1).toggleOnTrue(intakeRoller.intakeToggleCommand());
 
     operator
         .rightTrigger(0.5)
@@ -250,11 +279,11 @@ public class RobotContainer {
     EndgameState newState = EndgameState.NONE;
 
     if (active && matchTime > 0) {
-      if (matchTime <= 10) {
+      if (matchTime <= 5) {
         newState = EndgameState.CRITICAL;
-      } else if (matchTime <= 20) {
+      } else if (matchTime <= 10) {
         newState = EndgameState.WARNING_10;
-      } else {
+      } else if (matchTime <= 20) {
         newState = EndgameState.WARNING_20;
       }
     }

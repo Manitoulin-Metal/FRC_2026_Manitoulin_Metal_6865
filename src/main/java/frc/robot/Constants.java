@@ -49,7 +49,7 @@ public final class Constants {
   public static final double SHOOTER_AT_TARGET_TOLERANCE_RPS = 3.0;
   public static final double SHOOTER_MIN_RPS = 32.0;
 
-  public static final double DEMO_RPS = 65.0;
+  public static final double DEMO_RPS = 45.0;
 
   public static final double WHIP_SLOW_SPEED = -0.15;
 
@@ -148,7 +148,7 @@ public final class Constants {
   public static final class IntakeDeploy {
 
     // Hardware
-    public static final int MOTOR_ID = 59;
+    public static final int MOTOR_ID = 63;
     public static final int HALL_SENSOR_PORT = 9;
 
     public static final double GEAR_RATIO = 270.0;
@@ -185,7 +185,7 @@ public final class Constants {
 
   public static final class Intake {
 
-    public static final int MOTOR_ID = 58;
+    public static final int MOTOR_ID = 65;
 
     public static final double KP = 0.00025;
     public static final double KFF = 0.00017;

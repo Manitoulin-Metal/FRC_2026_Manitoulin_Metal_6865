@@ -130,7 +130,9 @@ public class Robot extends LoggedRobot {
       // Real robot: home first, then auto
       autoSequence =
           Commands.sequence(
-              robotContainer.enableHomingCommand(), robotContainer.getAutonomousCommand());
+              // robotContainer.enableHomingCommand(),
+
+              robotContainer.getAutonomousCommand());
     }
 
     autonomousCommand = autoSequence;

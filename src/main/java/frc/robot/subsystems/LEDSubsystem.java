@@ -12,7 +12,7 @@ public class LEDSubsystem extends SubsystemBase {
   // CONFIG
   // =========================================================
   private static final int PWM_PORT = 9;
-  private static final int LED_LENGTH = 100;
+  private static final int LED_LENGTH = 200;
 
   private final AddressableLED led;
   private final AddressableLEDBuffer buffer;
@@ -31,7 +31,8 @@ public class LEDSubsystem extends SubsystemBase {
     SHOOTING,
     CLIMBING_UP,
     CLIMBING_DOWN,
-    ENDGAME
+    ENDGAME,
+    XMAS
   }
 
   private LEDState currentState = LEDState.DISABLED;
@@ -72,7 +73,9 @@ public class LEDSubsystem extends SubsystemBase {
 
     // base safety behavior
     if (DriverStation.isDisabled()) {
-      currentState = LEDState.DISABLED;
+      if (currentState != LEDState.XMAS) {
+        currentState = LEDState.DISABLED;
+      }
     }
 
     // endgame override (centralized here ONLY)
@@ -93,6 +96,7 @@ public class LEDSubsystem extends SubsystemBase {
       case CLIMBING_UP -> rainbow(0.75);
       case CLIMBING_DOWN -> rainbow(3.0);
       case ENDGAME -> endgamePulse();
+      case XMAS -> christmasShow();
     }
   }
 
@@ -162,6 +166,96 @@ public class LEDSubsystem extends SubsystemBase {
 
     double p = 0.5 + 0.5 * Math.sin(tick * speed);
     solid(new Color(p, p * 0.55, 0.02));
+  }
+
+  // =========================================================
+  // CHRISTMAS SHOW
+  // =========================================================
+
+  private void christmasShow() {
+
+    // Change effect every 5 seconds
+    int effect = (tick / 250) % 3;
+
+    switch (effect) {
+      case 0 -> candyCaneChase();
+      case 1 -> christmasTwinkle();
+      case 2 -> christmasWave();
+    }
+  }
+
+  // ---------------------------------------------------------
+  // RED AND WHITE CANDY CANE CHASE
+  // ---------------------------------------------------------
+
+  private void candyCaneChase() {
+
+    for (int i = 0; i < buffer.getLength(); i++) {
+
+      int stripe = ((i + tick / 3) / 5) % 2;
+
+      if (stripe == 0) {
+        buffer.setLED(i, new Color(0.65, 0.0, 0.02));
+      } else {
+        buffer.setLED(i, new Color(0.65, 0.65, 0.65));
+      }
+    }
+
+    push();
+  }
+
+  // ---------------------------------------------------------
+  // GREEN BACKGROUND WITH RED AND WHITE TWINKLES
+  // ---------------------------------------------------------
+
+  private void christmasTwinkle() {
+
+    for (int i = 0; i < buffer.getLength(); i++) {
+
+      // Soft evergreen background
+      Color c = new Color(0.0, 0.16, 0.035);
+
+      // Change sparkle pattern every 5 ticks
+      int frame = tick / 5;
+
+      double sparkle = Math.sin(i * 127.1 + frame * 311.7) * Math.sin(i * 43.7 + frame * 17.3);
+
+      if (sparkle > 0.94) {
+        c = new Color(0.75, 0.0, 0.0);
+      } else if (sparkle < -0.94) {
+        c = new Color(0.75, 0.75, 0.75);
+      }
+
+      buffer.setLED(i, c);
+    }
+
+    push();
+  }
+
+  // ---------------------------------------------------------
+  // FLOWING RED, GREEN AND WHITE WAVE
+  // ---------------------------------------------------------
+
+  private void christmasWave() {
+
+    for (int i = 0; i < buffer.getLength(); i++) {
+
+      double wave = Math.sin((i * 0.10) - (tick * 0.08));
+
+      Color c;
+
+      if (wave > 0.35) {
+        c = new Color(0.55, 0.0, 0.0);
+      } else if (wave < -0.35) {
+        c = new Color(0.0, 0.35, 0.05);
+      } else {
+        c = new Color(0.65, 0.65, 0.65);
+      }
+
+      buffer.setLED(i, c);
+    }
+
+    push();
   }
 
   // =========================================================
