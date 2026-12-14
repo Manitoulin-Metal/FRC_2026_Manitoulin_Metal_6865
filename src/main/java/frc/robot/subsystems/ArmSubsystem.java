@@ -11,10 +11,15 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import com.revrobotics.RelativeEncoder;
 
 public class ArmSubsystem extends SubsystemBase {
   // Initialize the motor (Flex/MAX are setup the same way)
   SparkFlex motor2 = new SparkFlex(59, MotorType.kBrushless);
+
+public RelativeEncoder getarmEncoder() {
+    return armEncoder;
+}
 
   // Initialize the closed loop controller
   SparkClosedLoopController controller2 = motor2.getClosedLoopController();
@@ -61,11 +66,17 @@ public class ArmSubsystem extends SubsystemBase {
 
   public void runArm(double speed) {
     motor2.set(speed);
+    private RelativeEncoder armEncoder = motor2.getEncoder();
+
   }
 
   public void stopArm() {
     motor2.set(0.0);
   }
+
+  private RelativeEncoder armEncoder = motor2.getEncoder();
+
+  
   /**
    * An example method querying a boolean state of the subsystem (for example, a digital sensor).
    *
@@ -78,6 +89,7 @@ public class ArmSubsystem extends SubsystemBase {
 
   @Override
   public void periodic() {
+Logger.recordOutput("Claw/EncoderPosition", armEncoder.getPosition());
     // This method will be called once per scheduler run
   }
 
