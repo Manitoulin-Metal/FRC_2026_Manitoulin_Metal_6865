@@ -16,7 +16,7 @@ import frc.robot.subsystems.vision.*;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.*;
 
-// @SuppressWarnings("unused")
+//@SuppressWarnings("unused")
 public class RobotContainer {
 
   // ============================================================
@@ -208,8 +208,9 @@ public class RobotContainer {
     operator.leftTrigger().whileTrue(Commands.runOnce(() -> claw.runClaw(-0.25), claw));
     operator.leftTrigger().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
     operator.leftBumper().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
-    operator.y().whileTrue(Commands.runOnce(arm::armPickup, arm));
-    operator.x().onTrue(Commands.runOnce(() -> arm.toPos(0.0), arm));
+   // operator.y().whileTrue(Commands.runOnce(arm::armPickup, arm));
+   //operator.x().onTrue(Commands.runOnce(() -> arm.toPos(0.0), arm));
+   operator.y().whileTrue(Commands.startEnd(() -> arm.runArm(0.10),arm::stopArm,arm));
     operator.pov(0).onTrue(Commands.runOnce(climb::moveDown, climb));
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));

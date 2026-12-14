@@ -5,16 +5,19 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import com.revrobotics.spark.config.SparkFlexConfig;
+
 
 public class ArmSubsystem extends SubsystemBase {
   // Initialize the motor (Flex/MAX are setup the same way)
-  SparkMax motor2 = new SparkMax(59, MotorType.kBrushless);
+  SparkFlex motor2 = new SparkFlex(59, MotorType.kBrushless);
 
   // Initialize the closed loop controller
   SparkClosedLoopController controller2 = motor2.getClosedLoopController();
@@ -58,6 +61,14 @@ public class ArmSubsystem extends SubsystemBase {
   public void armPickup() {
     toPos(1);
   }
+
+  public void runArm(double speed) {
+    motor2.set(speed);
+}
+
+public void stopArm() {
+    motor2.set(0.0);
+}
   /**
    * An example method querying a boolean state of the subsystem (for example, a digital sensor).
    *
