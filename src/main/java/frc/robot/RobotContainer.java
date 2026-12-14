@@ -210,12 +210,30 @@ public class RobotContainer {
     operator.leftBumper().onFalse(Commands.runOnce(() -> claw.runClaw(0.0), claw));
    // operator.y().whileTrue(Commands.runOnce(arm::armPickup, arm));
    //operator.x().onTrue(Commands.runOnce(() -> arm.toPos(0.0), arm));
-   operator.y().whileTrue(Commands.startEnd(() -> arm.runArm(0.10),arm::stopArm,arm));
     operator.pov(0).onTrue(Commands.runOnce(climb::moveDown, climb));
     operator.pov(180).onTrue(Commands.runOnce(climb::moveUp, climb));
     operator.pov(0).onFalse(Commands.runOnce(climb::stop, climb));
     operator.pov(180).onFalse(Commands.runOnce(climb::stop, climb));
 
+// ARM MANUAL CONTROL
+operator.y().whileTrue(
+    Commands.startEnd(
+        () -> arm.runArm(0.10),
+        arm::stopArm,
+        arm
+    )
+);
+
+
+    operator.x().whileTrue(
+    Commands.startEnd(
+        () -> arm.runArm(-0.10),
+        arm::stopArm,
+        arm
+    )
+);
+
+//shooter control
 
     operator
         .rightTrigger(0.5)
