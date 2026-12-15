@@ -3,6 +3,7 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj.AddressableLED;
 import edu.wpi.first.wpilibj.AddressableLEDBuffer;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.util.Color;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -12,7 +13,7 @@ public class LEDSubsystem extends SubsystemBase {
   // CONFIG
   // =========================================================
   private static final int PWM_PORT = 9;
-  private static final int LED_LENGTH = 100;
+  private static final int LED_LENGTH = 200;
 
   private final AddressableLED led;
   private final AddressableLEDBuffer buffer;
@@ -31,7 +32,7 @@ public class LEDSubsystem extends SubsystemBase {
     SHOOTING,
     CLIMBING_UP,
     CLIMBING_DOWN,
-    ENDGAME
+    ENDGAME,
   }
 
   private LEDState currentState = LEDState.DISABLED;
@@ -55,6 +56,16 @@ public class LEDSubsystem extends SubsystemBase {
     currentState = state;
   }
 
+  private boolean christmasMode = false;
+
+  public void toggleChristmasMode() {
+    christmasMode = !christmasMode;
+  }
+
+  public boolean ischristmasMode() {
+    return christmasMode;
+  }
+
   public void clearToDefault() {
     currentState = DriverStation.isDisabled() ? LEDState.DISABLED : LEDState.ENABLED;
   }
@@ -63,15 +74,6 @@ public class LEDSubsystem extends SubsystemBase {
     return currentState;
   }
 
-  private boolean christmasMode = false;
-
-  public void toggleChristmasMode() {
-    christmasMode = !christmasMode;
-  }
-
-  public boolean isChristmasMode() { 
-    return christmasMode;}
-
   // =========================================================
   // PERIODIC
   // =========================================================
@@ -79,10 +81,10 @@ public class LEDSubsystem extends SubsystemBase {
   public void periodic() {
     tick++;
 
-    //Christmas Mode
-    if (christmasMode) {christmasShow();
-    return;
-  }
+    // base safety behavior
+    if (DriverStation.isDisabled()) {
+      currentState = LEDState.DISABLED;
+    }
 
     // endgame override (centralized here ONLY)
     if (DriverStation.isTeleopEnabled()) {
@@ -90,6 +92,12 @@ public class LEDSubsystem extends SubsystemBase {
       if (t > 0 && t <= 20) {
         currentState = LEDState.ENDGAME;
       }
+    }
+
+    // Christmas Mode
+    if (christmasMode) {
+      christmasCheer();
+      return;
     }
 
     switch (currentState) {
@@ -165,20 +173,22 @@ public class LEDSubsystem extends SubsystemBase {
     push();
   }
 
-      private void christmasShow() {
+  private void christmasCheer() {
     for (int i = 0; i < buffer.getLength(); i++) {
-      double wave = 0.5 + 0.5 * Math.sin((i * 0.8) - (tick * 0.7));
+      double wave = 0.5 + 0.5 * Math.sin((i * 1.5) - (tick * 0.7));
+      SmartDashboard.putNumber("Wave", wave);
 
       Color c;
-      if (wave > 0.7) c = Color.kWhite;
-      else if (wave > 0.4) c = new Color(255.0, 0.0, 0.0);
-      else c = new Color(0.25, 0.08, 0.0);
+      if (wave < 0.1) c = Color.kWhite;
+      else if (wave < 0.3 && !(wave > 0.1)) c = new Color(0.0, 0.0, 0.0);
+      else if (wave < 0.5 && !(wave > 0.3)) c = new Color(0.16, 0.45, 0.21);
+      else if (wave < 0.8 && !(wave > 0.5)) c = new Color(0.85, 0.11, 0.11);
+      else c = new Color(0.15, 0.325, 0.8);
 
       buffer.setLED(i, c);
     }
     push();
   }
-
 
   private void endgamePulse() {
     double t = DriverStation.getMatchTime();
