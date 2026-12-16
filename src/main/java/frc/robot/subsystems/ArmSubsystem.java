@@ -6,17 +6,17 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
 public class ArmSubsystem extends SubsystemBase {
   // Initialize the motor (Flex/MAX are setup the same way)
-  private final SparkFlex motor2 = new SparkFlex(59, MotorType.kBrushless);
+  private final SparkMax motor2 = new SparkMax(59, MotorType.kBrushless);
   private final RelativeEncoder armEncoder = motor2.getEncoder();
 
   // Initialize the closed loop controller
@@ -25,7 +25,7 @@ public class ArmSubsystem extends SubsystemBase {
   /** Creates a new Subsystem. */
   public ArmSubsystem() {
 
-    SparkFlexConfig config2 = new SparkFlexConfig();
+    SparkMaxConfig config2 = new SparkMaxConfig();
     config2
         .closedLoop
         // Set PID gains for position control in slot 0.

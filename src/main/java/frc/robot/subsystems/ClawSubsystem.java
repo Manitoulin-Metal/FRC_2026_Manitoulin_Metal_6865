@@ -4,17 +4,17 @@ import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkFlexConfig;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
 public class ClawSubsystem extends SubsystemBase {
   // Initialize the motor (Flex/MAX are setup the same way)
-  private final SparkMax motor3 = new SparkMax(58, MotorType.kBrushless);
+  private final SparkFlex motor3 = new SparkFlex(58, MotorType.kBrushless);
   private final RelativeEncoder clawEncoder = motor3.getEncoder();
 
   // Initialize the closed loop controller
@@ -23,7 +23,7 @@ public class ClawSubsystem extends SubsystemBase {
   /** Creates a new Subsystem. */
   public ClawSubsystem() {
 
-    SparkMaxConfig config3 = new SparkMaxConfig();
+    SparkFlexConfig config3 = new SparkFlexConfig();
     config3.inverted(true).idleMode(IdleMode.kBrake);
     motor3.configure(config3, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }

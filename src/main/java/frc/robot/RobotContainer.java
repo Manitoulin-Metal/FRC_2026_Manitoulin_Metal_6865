@@ -204,18 +204,7 @@ public class RobotContainer {
 
     driver
         .rightBumper()
-        .onTrue(
-            Commands.runOnce(
-                    () -> {
-                      if (led.getState() == LEDSubsystem.LEDState.XMAS) {
-                        led.clearToDefault();
-                      } else {
-                        led.requestState(LEDSubsystem.LEDState.XMAS);
-                      }
-                    },
-                    led)
-                .ignoringDisable(true));
-
+        .onTrue(Commands.runOnce(led::toggleChristmasMode, led).ignoringDisable(true));
     // ---------------- OPERATOR ----------------
     operator.a().onTrue(Commands.runOnce(intakeDeploy::deploy, intakeDeploy));
     operator.b().onTrue(Commands.runOnce(intakeDeploy::stow, intakeDeploy));
