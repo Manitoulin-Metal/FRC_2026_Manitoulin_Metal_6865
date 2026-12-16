@@ -21,6 +21,7 @@ public class ClawSubsystem extends SubsystemBase {
   private final SparkClosedLoopController controller3 = motor3.getClosedLoopController();
 
   /** Creates a new Subsystem. */
+  @SuppressWarnings("removal")
   public ClawSubsystem() {
 
     SparkFlexConfig config3 = new SparkFlexConfig();

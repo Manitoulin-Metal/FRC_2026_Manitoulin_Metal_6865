@@ -23,6 +23,7 @@ public class ArmSubsystem extends SubsystemBase {
   private final SparkClosedLoopController controller2 = motor2.getClosedLoopController();
 
   /** Creates a new Subsystem. */
+  @SuppressWarnings("removal")
   public ArmSubsystem() {
 
     SparkMaxConfig config2 = new SparkMaxConfig();
@@ -54,6 +55,7 @@ public class ArmSubsystem extends SubsystemBase {
         });
   }
 
+  @SuppressWarnings("removal")
   public void toPos(double rotations) {
     controller2.setReference(rotations, ControlType.kPosition, ClosedLoopSlot.kSlot0, 0.1);
   }
